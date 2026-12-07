@@ -1,4 +1,4 @@
-.PHONY: up down test check run test-live logs
+.PHONY: up down test check run test-live logs e2e
 
 ## Start the whole app with Docker — then open http://localhost:8822
 up:
@@ -27,3 +27,6 @@ test-live:
 ## Tail Docker logs
 logs:
 	docker compose logs -f app
+## End-to-end flow against the deployed web app (public URL)
+e2e:
+	E2E_BASE_URL=$${E2E_BASE_URL:-https://changelog.syawqy.my.id} bundle exec rspec spec/e2e

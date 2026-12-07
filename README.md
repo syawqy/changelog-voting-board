@@ -143,3 +143,16 @@ Makefile          up / test / check / run / test-live
 ## License
 
 MIT — see [LICENSE](LICENSE).
+## E2E against the live deployment
+
+`make e2e` replays the real user flow against the deployed web app at
+<https://changelog.syawqy.my.id> (override with `E2E_BASE_URL`): load the
+board, trigger a release sync, and upvote a feature request — CSRF token and
+session cookie scraped and replayed exactly like a browser form submit.
+Skipped when the variable is unset, so `make test` stays fully offline.
+
+```text
+$ make e2e
+3 examples, 0 failures
+Finished in 1.74 seconds
+```
