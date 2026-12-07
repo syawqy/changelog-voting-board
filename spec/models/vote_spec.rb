@@ -3,7 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Vote, type: :model do
-  let(:feature_request) { FeatureRequest.create!(title: "Dark mode") }
+  let(:project) { Project.create!(full_name: "a/b") }
+  let(:feature_request) { project.feature_requests.create!(title: "Dark mode") }
 
   it "requires a visitor token" do
     expect(Vote.new(feature_request: feature_request, visitor_token: nil)).not_to be_valid
@@ -19,7 +20,7 @@ RSpec.describe Vote, type: :model do
     end
 
     it "allows the same visitor on a different feature request" do
-      other = FeatureRequest.create!(title: "Webhooks")
+      other = project.feature_requests.create!(title: "Webhooks")
 
       Vote.create!(feature_request: feature_request, visitor_token: "abc")
       expect(Vote.create!(feature_request: other, visitor_token: "abc")).to be_persisted

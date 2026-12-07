@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Project < ApplicationRecord
+  has_many :feature_requests, dependent: :destroy
   has_many :releases, dependent: :destroy
 
   validates :full_name, presence: true,

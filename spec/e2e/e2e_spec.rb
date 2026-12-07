@@ -26,7 +26,7 @@ RSpec.describe "deployed app (e2e)" do
       name, value = line.split("=", 2)
       cookies[name] = value.to_s.split(";").first
     end
-    [res.code.to_i, res.body.to_s]
+    [ res.code.to_i, res.body.to_s ]
   end
 
   def csrf_token(body)

@@ -50,7 +50,7 @@ RSpec.describe "Projects", type: :request do
   describe "GET /projects/:id" do
     it "shows the feature requests tab" do
       project = Project.create!(full_name: "acme/app")
-      FeatureRequest.create!(title: "Dark mode")
+      project.feature_requests.create!(title: "Dark mode")
 
       get project_path(project, tab: "features")
 

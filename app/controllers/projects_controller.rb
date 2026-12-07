@@ -12,7 +12,7 @@ class ProjectsController < ApplicationController
 
     @tab = params[:tab] == "features" ? "features" : "changelog"
     @releases = @project.releases.newest_first
-    @feature_requests = FeatureRequest.by_popularity
+    @feature_requests = @project.feature_requests.by_popularity
   end
 
   # POST /projects/:id/sync — the "Sync Now" button. Responds with Turbo

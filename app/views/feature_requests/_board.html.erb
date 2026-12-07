@@ -1,5 +1,5 @@
 <section class="board">
-  <%= render "feature_requests/form", feature_request: FeatureRequest.new %>
+  <%= render "feature_requests/form", feature_request: FeatureRequest.new, project: project %>
 
   <div id="features_list" class="features">
     <% if feature_requests.empty? %>

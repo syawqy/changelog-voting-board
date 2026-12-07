@@ -17,7 +17,7 @@ end
   { title: "Export a project changelog as Markdown",
     description: "Download the synced releases of a project as a single CHANGELOG.md file." }
 ].each do |attributes|
-  FeatureRequest.find_or_create_by!(title: attributes[:title]) do |feature_request|
+  project.feature_requests.find_or_create_by!(title: attributes[:title]) do |feature_request|
     feature_request.description = attributes[:description]
   end
 end

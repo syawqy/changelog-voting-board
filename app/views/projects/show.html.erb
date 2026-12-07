@@ -16,7 +16,7 @@
 <%= render "projects/sync_status", project: @project, result: nil %>
 
 <% if @tab == "features" %>
-  <%= render "feature_requests/board", feature_requests: @feature_requests %>
+  <%= render "feature_requests/board", feature_requests: @feature_requests, project: @project %>
 <% else %>
   <%= render "projects/releases_list", releases: @releases %>
 <% end %>

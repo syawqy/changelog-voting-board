@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class FeatureRequest < ApplicationRecord
+  belongs_to :project
   has_many :votes, dependent: :destroy
 
   validates :title, presence: true, length: { maximum: 140 }

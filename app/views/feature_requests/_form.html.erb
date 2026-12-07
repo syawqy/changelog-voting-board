@@ -4,6 +4,8 @@
       id: "new_feature_request", class: "feature-form card", scope: :feature_request do |form| %>
   <h3>New feature request</h3>
 
+  <%= form.hidden_field :project_id, value: project.id %>
+
   <% if feature_request.errors.any? %>
     <ul class="errors">
       <% feature_request.errors.full_messages.each do |message| %>

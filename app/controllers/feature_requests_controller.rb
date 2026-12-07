@@ -2,7 +2,8 @@
 
 class FeatureRequestsController < ApplicationController
   def create
-    @feature_request = FeatureRequest.new(feature_request_params)
+    @project = Project.find(feature_request_params[:project_id])
+    @feature_request = @project.feature_requests.new(feature_request_params)
 
     respond_to do |format|
       if @feature_request.save
@@ -14,7 +15,7 @@ class FeatureRequestsController < ApplicationController
             turbo_stream.remove("features_empty"),
             turbo_stream.replace("new_feature_request",
                                  partial: "feature_requests/form",
-                                 locals: { feature_request: FeatureRequest.new })
+                                 locals: { feature_request: FeatureRequest.new, project: @project })
           ]
         end
         format.html { redirect_to root_path(tab: "features"), notice: "Feature request submitted." }
@@ -22,7 +23,7 @@ class FeatureRequestsController < ApplicationController
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace("new_feature_request",
                                                     partial: "feature_requests/form",
-                                                    locals: { feature_request: @feature_request })
+                                                    locals: { feature_request: @feature_request, project: @project })
         end
         format.html { redirect_to root_path(tab: "features"), alert: @feature_request.errors.first.message }
       end
@@ -32,6 +33,6 @@ class FeatureRequestsController < ApplicationController
   private
 
   def feature_request_params
-    params.expect(feature_request: [ :title, :description ])
+    params.expect(feature_request: [ :title, :description, :project_id ])
   end
 end
