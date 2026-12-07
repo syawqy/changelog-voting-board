@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: changelog-voting-board
+    ports:
+      - "127.0.0.1:8822:8822"
+    volumes:
+      # All SQLite databases (primary + solid queue/cache/cable) live in storage/.
+      - storage:/rails/storage
+    environment:
+      RAILS_ENV: production
+      # Demo-app secret: a fixed key keeps `make up` working from any clone
+      # without committing config/master.key. Override with your own:
+      #   SECRET_KEY_BASE=... docker compose up
+      SECRET_KEY_BASE: 6f5c1a3e9b7d4f8a2c0e6b9d3f7a1c5e8b2d6f0a9c4e7b1d5f8a2c0e6b9d3f7a
+    restart: unless-stopped
+
+volumes:
+  storage:
