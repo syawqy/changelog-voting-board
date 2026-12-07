@@ -1,0 +1,22 @@
+<% content_for :title, "#{@project.full_name} · Changelog & Voting Board" %>
+
+<section class="project-head">
+  <h1>
+    <%= link_to @project.full_name, "https://github.com/#{@project.full_name}",
+                target: "_blank", rel: "noopener" %>
+  </h1>
+  <nav class="tabs" aria-label="Project sections">
+    <%= link_to "Changelog", project_path(@project, tab: "changelog"),
+          class: "tab#{' active' if @tab == 'changelog'}" %>
+    <%= link_to "Feature Requests", project_path(@project, tab: "features"),
+          class: "tab#{' active' if @tab == 'features'}" %>
+  </nav>
+</section>
+
+<%= render "projects/sync_status", project: @project, result: nil %>
+
+<% if @tab == "features" %>
+  <%= render "feature_requests/board", feature_requests: @feature_requests %>
+<% else %>
+  <%= render "projects/releases_list", releases: @releases %>
+<% end %>

@@ -1,0 +1,29 @@
+<%# The changelog list. Replaced by a Turbo Stream after every sync. %>
+<div id="releases_list" class="releases">
+  <% if releases.empty? %>
+    <div class="empty">No releases yet — press <strong>Sync Now</strong> to pull them from GitHub.</div>
+  <% else %>
+    <ol class="release-list">
+      <% releases.each do |release| %>
+        <li class="release card">
+          <div class="release-head">
+            <span class="tag"><%= release.tag %></span>
+            <% if release.published_at %>
+              <time datetime="<%= release.published_at.iso8601 %>"><%= release.published_at.strftime("%d %b %Y") %></time>
+            <% end %>
+          </div>
+          <% if release.name.present? && release.name != release.tag %>
+            <h3 class="release-name"><%= release.name %></h3>
+          <% end %>
+          <% if release.body.present? %>
+            <div class="release-body"><%= markdown release.body %></div>
+          <% end %>
+          <% if release.url.present? %>
+            <%= link_to "View on GitHub →", release.url, class: "release-link",
+                  target: "_blank", rel: "noopener" %>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+  <% end %>
+</div>

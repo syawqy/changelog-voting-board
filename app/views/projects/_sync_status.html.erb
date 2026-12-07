@@ -1,0 +1,27 @@
+<%# Sync status banner + "Sync Now" button. Replaced wholesale by Turbo
+    Streams after every sync (manual or background). %>
+<div id="sync_status" class="sync-status">
+  <% if project.rate_limited? %>
+    <div class="banner warn">
+      GitHub API rate limit reached — background syncing resumes
+      <%= project.rate_limited_until.strftime("%H:%M %Z") %>.
+      “Sync Now” retries without spending a request until then.
+    </div>
+  <% elsif project.sync_error.present? %>
+    <div class="banner warn"><%= project.sync_error %></div>
+  <% elsif project.last_synced_at.present? %>
+    <div class="banner ok">
+      Last synced <%= time_ago_in_words(project.last_synced_at) %> ago.
+      Releases refresh every 15 minutes in the background, or press
+      <strong>Sync Now</strong>.
+    </div>
+  <% else %>
+    <div class="banner">This project has not been synced yet.</div>
+  <% end %>
+
+  <% if result %>
+    <div class="banner <%= result.status == :synced ? "ok" : "warn" %>"><%= result.message %></div>
+  <% end %>
+
+  <%= button_to "Sync Now", sync_project_path(project), class: "btn primary sync-now" %>
+</div>

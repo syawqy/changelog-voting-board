@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Changelog & Voting Board" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <%= link_to root_path, class: "brand" do %>
+          <span class="brand-mark" aria-hidden="true">⚡</span>
+          <span class="brand-name">Changelog <em>&amp;</em> Voting Board</span>
+        <% end %>
+
+        <%= form_with url: root_path, method: :get, class: "repo-form" do |form| %>
+          <%= form.label :repo, "Repository", class: "sr-only" %>
+          <%= form.text_field :repo, value: params[:repo], required: true,
+                placeholder: "owner/repository — e.g. rails/rails", autocomplete: "off" %>
+          <%= form.submit "Open", class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <% if flash[:alert].present? %>
+        <div class="flash alert"><%= flash[:alert] %></div>
+      <% end %>
+      <% if flash[:notice].present? %>
+        <div class="flash notice"><%= flash[:notice] %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        Synced from the
+        <a href="https://docs.github.com/en/rest/releases/releases" rel="noopener">GitHub Releases API</a>
+        with ETag caching &middot;
+        <a href="https://github.com/syawqy/changelog-voting-board" rel="noopener">source on GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

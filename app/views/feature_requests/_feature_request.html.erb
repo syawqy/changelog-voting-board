@@ -1,0 +1,10 @@
+<article id="feature_request_<%= feature_request.id %>" class="feature card">
+  <h3><%= feature_request.title %></h3>
+  <% if feature_request.description.present? %>
+    <div class="description"><%= simple_format feature_request.description %></div>
+  <% end %>
+  <footer class="feature-footer">
+    <%= render "feature_requests/vote_button", feature_request: feature_request, voted: voted %>
+    <span class="meta">requested <%= time_ago_in_words(feature_request.created_at) %> ago</span>
+  </footer>
+</article>

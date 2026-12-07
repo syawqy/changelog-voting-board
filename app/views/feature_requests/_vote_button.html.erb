@@ -1,0 +1,8 @@
+<%# Upvote button + live count. The div id is the Turbo Stream target:
+    clicking Upvote replaces just this fragment, no page reload. %>
+<div id="vote_<%= feature_request.id %>" class="vote-box">
+  <%= button_to voted ? "✓ Voted" : "▲ Upvote", votes_feature_request_path(feature_request),
+        class: "btn vote#{' voted' if voted}", disabled: voted,
+        form: { class: "vote-form" } %>
+  <span class="vote-count" title="upvotes"><%= feature_request.votes_count %></span>
+</div>

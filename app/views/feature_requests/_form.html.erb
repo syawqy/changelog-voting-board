@@ -1,0 +1,28 @@
+<%# The new-feature-request form. Its id is the Turbo Stream target that
+    gets replaced (reset) after a successful submit. %>
+<%= form_with model: feature_request, url: feature_requests_path,
+      id: "new_feature_request", class: "feature-form card", scope: :feature_request do |form| %>
+  <h3>New feature request</h3>
+
+  <% if feature_request.errors.any? %>
+    <ul class="errors">
+      <% feature_request.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title, "Title" %>
+    <%= form.text_field :title, required: true, maxlength: 140,
+          placeholder: "e.g. Email digest of new releases" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, "Description" %>
+    <%= form.text_area :description, rows: 3, maxlength: 2_000,
+          placeholder: "What would this make easier?" %>
+  </div>
+
+  <%= form.submit "Submit request", class: "btn primary" %>
+<% end %>

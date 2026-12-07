@@ -1,0 +1,16 @@
+<section class="board">
+  <%= render "feature_requests/form", feature_request: FeatureRequest.new %>
+
+  <div id="features_list" class="features">
+    <% if feature_requests.empty? %>
+      <div id="features_empty" class="empty">No feature requests yet — be the first.</div>
+    <% else %>
+      <% voted_ids = Vote.where(feature_request: feature_requests, visitor_token: visitor_token).pluck(:feature_request_id) %>
+      <% feature_requests.each do |feature_request| %>
+        <%= render "feature_requests/feature_request",
+              feature_request: feature_request,
+              voted: voted_ids.include?(feature_request.id) %>
+      <% end %>
+    <% end %>
+  </div>
+</section>
