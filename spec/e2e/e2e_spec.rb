@@ -52,6 +52,16 @@ RSpec.describe "deployed app (e2e)" do
     expect(body).to match(/v\d|Last synced|release/i)
   end
 
+  it "redirects a repo switch over https (no mixed content)" do
+    _code, _page = request(:get, "")
+    uri = URI.join("#{BASE}/", "")
+    req = Net::HTTP::Get.new("#{uri}?repo=octocat/e2e-mixed-content-#{Process.pid}")
+    req["Cookie"] = cookies.map { |k, v| "#{k}=#{v}" }.join("; ")
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(req) }
+    expect(res.code.to_i).to eq(302)
+    expect(res["location"]).to start_with("https://")
+  end
+
   it "upvotes a feature request without a page reload" do
     _code, page = request(:get, "")
     token = csrf_token(page)
